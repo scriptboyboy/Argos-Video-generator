@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1119" />
+  <title>Argon Video Generator · Local Studio</title>
+  <link rel="icon" type="image/png" href="/static/argon/argon-mark.png" />
+  <style>
+    :root{color-scheme:dark;--bg:#0b1119;--panel:#111b27;--panel2:#152232;--line:#263748;--ink:#eef7ff;--muted:#91a5b9;--cyan:#45d9ee;--blue:#3994eb;--orange:#ffae50;--good:#67d8a2;--bad:#ff7f86;--r:12px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 75% -15%,#16334a 0,transparent 42%),var(--bg)}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}
+    .shell{width:min(1160px,calc(100% - 36px));margin:auto;padding:24px 0 56px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px;object-fit:contain}.eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:.2em;color:var(--cyan)}
+    h1{margin:3px 0 0;font-size:19px;letter-spacing:-.035em}.topnav{display:flex;align-items:center;gap:10px}.topnav a,.quiet{padding:9px 13px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px}
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:34px 0 24px}.hero h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.06em;line-height:1;margin:12px 0}.hero p{max-width:600px;color:var(--muted);font-size:14px;line-height:1.7}.hero img{width:150px;max-width:24vw;object-fit:contain}
+    .status{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:11px ui-monospace,monospace}.dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}.dot.on{background:var(--good)}
+    .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:13px}.tag{font:700 9px ui-monospace,monospace;letter-spacing:.12em;color:var(--cyan);border:1px solid #24556a;padding:5px 8px;border-radius:999px}.body{padding:18px;display:grid;gap:15px}
+    label{display:grid;gap:7px;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.035em}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#0d1722;color:var(--ink);padding:11px 12px;outline:none}textarea{resize:vertical;min-height:94px;line-height:1.55}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #45d9ee18}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.help{padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--muted);font-size:11px;line-height:1.65}.help code{display:block;color:var(--cyan);font:10px ui-monospace,monospace;margin-top:5px;overflow-wrap:anywhere}
+    .btn{border:0;border-radius:9px;background:var(--cyan);color:#04121d;padding:12px 17px;font-size:12px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.secondary{background:transparent;color:var(--muted);border:1px solid var(--line)}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+    .message{font-size:11px;line-height:1.6;color:var(--muted)}.error{color:var(--bad)}.progress{height:3px;background:#1c2b39;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:30%;background:var(--cyan);animation:move 1.8s ease-in-out infinite alternate}@keyframes move{to{width:88%}}
+    .output{display:grid;gap:12px}.output video,.output img{width:100%;border-radius:9px;background:#03070b;border:1px solid var(--line)}.modelnote{font-size:11px;color:var(--muted);line-height:1.65}.toolstrip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}.toolstrip img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+    @media(max-width:780px){.grid{grid-template-columns:1fr}.hero{padding-top:26px}.hero img{width:100px}.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.shell{width:calc(100% - 22px);padding-top:12px}.brand img{width:42px;height:42px}.topnav a{padding:8px 9px}.hero img{display:none}.two{grid-template-columns:1fr}.toolstrip{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><img src="/static/argon/argon-mark.png" alt="" /><div><div class="eyebrow">ARGON / VIDEO SYSTEMS</div><h1>Argon Video Generator</h1></div></div>
+      <nav class="topnav"><a href="/">Main workspace</a><a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener noreferrer">Wan 2.2 ↗</a></nav>
+    </header>
+    <section class="hero">
+      <div><div class="eyebrow">LOCAL OPEN-WEIGHT INFERENCE</div><h2>Argon Studio</h2><p>Generate video on your own ComfyUI server. Upload an API workflow, define the shot, and let your local model render it. Existing hosted and long-form pipelines remain available in the main workspace.</p><div class="status"><span id="dot" class="dot"></span><span id="backend-status">Checking local engine…</span><button id="refresh" class="quiet" type="button">Refresh</button></div></div>
+      <img src="/static/argon/argon-chip.png" alt="" />
+    </section>
+    <div class="toolstrip" aria-hidden="true"><img src="/static/argon/video-preview.png" alt=""/><img src="/static/argon/storyboard.png" alt=""/><img src="/static/argon/media-stack.png" alt=""/><img src="/static/argon/timeline.png" alt=""/><img src="/static/argon/crop-tool.png" alt=""/><img src="/static/argon/cutout-mask.png" alt=""/><img src="/static/argon/argon-chip.png" alt=""/><img src="/static/argon/export-package.png" alt=""/></div>
+    <div class="grid">
+      <section class="panel">
+        <header class="panelhead"><h3>Generation controls</h3><span class="tag">LOCAL MODEL</span></header>
+        <div class="body">
+          <div class="two">
+            <label>ComfyUI API workflow JSON<input id="workflow-file" type="file" accept="application/json,.json"/><small id="workflow-name" class="message">Export an API-format workflow from ComfyUI. Use the placeholders on the right.</small></label>
+            <div class="help"><strong>Workflow placeholders</strong><code>{{PROMPT}} · {{NEGATIVE_PROMPT}}</code><code>{{WIDTH}} · {{HEIGHT}} · {{FRAMES}} · {{FPS}}</code><code>{{DURATION}} · {{SEED}}</code></div>
+          </div>
+          <label>Prompt<textarea id="prompt" maxlength="6000" placeholder="Describe the shot, camera movement, subject, lighting and motion…"></textarea></label>
+          <label>Negative prompt<textarea id="negative" maxlength="2000" placeholder="Optional exclusions…" style="min-height:66px"></textarea></label>
+          <div class="four">
+            <label>Duration<select id="duration"><option>5</option><option>8</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+            <label>Resolution<select id="resolution"><option value="1280x704">Wan 2.2 · 720p</option><option value="1280x720">720p · 16:9</option><option value="720x1280">720p · 9:16</option><option value="1024x1024">Square</option><option value="1920x1080">1080p</option></select></label>
+            <label>FPS<select id="fps"><option>24</option><option>16</option><option>30</option><option>48</option><option>60</option></select></label>
+            <label>Seed<input id="seed" type="number" min="-1" max="9007199254740991" value="-1"/></label>
+          </div>
+          <div class="actions"><button id="generate" class="btn" type="button" disabled>Generate with Argon</button><button id="stop" class="btn secondary" type="button" hidden>Stop waiting</button><span id="hint" class="message">Connect ComfyUI and upload a workflow to begin.</span></div>
+          <div id="progress" class="progress" hidden><span></span></div><p id="status" class="message" aria-live="polite"></p><p id="error" class="message error" role="alert"></p>
+        </div>
+      </section>
+      <aside class="panel">
+        <header class="panelhead"><h3>Local engine</h3><span class="tag">COMFYUI API</span></header>
+        <div class="body"><p class="modelnote">Set <code>ARGON_COMFYUI_URL</code> on the Argon server. Default: <code>http://127.0.0.1:8188</code>.</p><p class="modelnote">Recommended starting model: <a href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener noreferrer">Wan 2.2 TI2V-5B</a>. Its official repository documents text/image-to-video at 720p and 24 fps. The workflow controls actual supported duration, memory and output settings.</p><p class="modelnote">Argon does not download model weights or install ComfyUI. Use the API workflow exported by the ComfyUI version that hosts your model.</p><p id="backend-error" class="message error"></p></div>
+      </aside>
+    </div>
+    <section id="outputs-panel" class="panel" style="margin-top:16px" hidden><header class="panelhead"><h3>Generated outputs</h3><span class="tag">COMPLETE</span></header><div id="outputs" class="body output"></div></section>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const state = { backend: false, workflow: null, workflowName: '', promptId: '', cancelled: false, generating: false };
+      const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+      const text = { offline: 'Local engine offline', online: 'Connected', checking: 'Checking local engine…', queued: 'Waiting in local queue…', running: 'Rendering on local model…', done: 'Generation complete.', stopped: 'Polling stopped; the ComfyUI job may still be running.' };
+      function setStatus(message) { $('status').textContent = message || ''; }
+      function setError(message) { $('error').textContent = message || ''; }
+      function canGenerate() { $('generate').disabled = !(state.backend && state.workflow && $('prompt').value.trim() && !state.generating); }
+      async function refresh() {
+        $('backend-status').textContent = text.checking;
+        try {
+          const response = await fetch('/api/argon/status');
+          const data = await response.json();
+          state.backend = !!data.connected;
+          $('backend-status').textContent = state.backend ? `${text.online} · ${data.url}` : text.offline;
+          $('backend-error').textContent = data.error || '';
+          $('dot').classList.toggle('on', state.backend);
+        } catch (error) {
+          state.backend = false;
+          $('backend-status').textContent = text.offline;
+          $('backend-error').textContent = error.message || String(error);
+          $('dot').classList.remove('on');
+        }
+        canGenerate();
+      }
+      $('workflow-file').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        state.workflow = null; state.workflowName = ''; setError('');
+        if (!file) { canGenerate(); return; }
+        if (file.size > 2_000_000) { setError('Workflow JSON exceeds 2 MB.'); canGenerate(); return; }
+        try {
+          const value = JSON.parse(await file.text());
+          if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Expected a ComfyUI API workflow object.');
+          state.workflow = value; state.workflowName = file.name; $('workflow-name').textContent = file.name;
+        } catch (error) { setError(error.message || 'Invalid workflow JSON.'); }
+        canGenerate();
+      });
+      $('prompt').addEventListener('input', canGenerate);
+      $('generate').addEventListener('click', async () => {
+        if (!state.workflow || !$('prompt').value.trim()) return;
+        state.generating = true; state.cancelled = false; canGenerate();
+        $('stop').hidden = false; $('progress').hidden = false; $('outputs-panel').hidden = true; $('outputs').replaceChildren(); setError('');
+        try {
+          const [width, height] = $('resolution').value.split('x').map(Number);
+          const response = await fetch('/api/argon/jobs', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ workflow: state.workflow, prompt: $('prompt').value.trim(), negative_prompt: $('negative').value.trim(), width, height, duration: Number($('duration').value), fps: Number($('fps').value), seed: Number($('seed').value) }) });
+          const submitted = await response.json();
+          if (!response.ok) throw new Error(submitted.detail || `Request failed (${response.status})`);
+          state.promptId = submitted.prompt_id; setStatus(`${text.queued} · ${state.promptId}`);
+          let finished = false;
+          for (let count = 0; count < 1800 && !state.cancelled; count += 1) {
+            await sleep(3500); if (state.cancelled) break;
+            const poll = await fetch(`/api/argon/jobs/${encodeURIComponent(state.promptId)}`); const data = await poll.json();
+            if (!poll.ok) throw new Error(data.detail || 'Could not read generation status.');
+            if (data.state === 'failed') throw new Error(data.error || 'ComfyUI generation failed.');
+            if (data.state === 'completed') {
+              (data.outputs || []).forEach((item, index) => {
+                const url = `/api/argon/jobs/${encodeURIComponent(state.promptId)}/output/${index}`;
+                const media = item.media_type === 'video' ? document.createElement('video') : document.createElement('img');
+                media.src = url; if (media.tagName === 'VIDEO') { media.controls = true; media.playsInline = true; } else media.alt = `Argon output ${index + 1}`;
+                $('outputs').append(media);
+              });
+              $('outputs-panel').hidden = !(data.outputs || []).length;
+              finished = true;
+              setStatus((data.outputs || []).length ? text.done : 'Generation finished without an output file. Check the workflow output node.');
+              break;
+            }
+            setStatus(data.state === 'queued' ? text.queued : text.running);
+          }
+          if (!state.cancelled && !finished) setStatus('Generation is still running after the polling window. Check ComfyUI history.');
+        } catch (error) { setError(error.message || String(error)); setStatus(''); }
+        finally { state.generating = false; $('stop').hidden = true; $('progress').hidden = true; canGenerate(); }
+      });
+      $('stop').addEventListener('click', () => { state.cancelled = true; setStatus(text.stopped); });
+      $('refresh').addEventListener('click', refresh);
+      refresh();
+    })();
+  </script>
+</body>
+</html>
