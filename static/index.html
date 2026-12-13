@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Argon Video Generator</title>
+    <link rel="icon" type="image/png" href="/static/argon/argon-mark.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/static/icon.png" />
+    <link rel="apple-touch-icon" href="/static/argon/argon-mark.png" />
+    <script>
+      /* ── 主题防闪烁：hydration/DOM 前同步设置 <html data-theme>（与官网一致）── */
+      (function () {
+        try {
+          var m = localStorage.getItem('theme');
+          var mode = (m === 'light' || m === 'dark' || m === 'system') ? m : 'system';
+          var dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/static/assets/index-argon.js"></script>
+    <link rel="stylesheet" crossorigin href="/static/assets/index-argon.css">
+  </head>
+  <body class="text-ink min-h-screen font-sans antialiased">
+    <div id="app"></div>
+    <a href="/argon" id="argon-studio-launch">Argon Studio ↗</a>
+    <style>
+      #argon-studio-launch{position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 14px;border:1px solid #45d9ee;border-radius:9px;background:#102432;color:#baf7ff;font:700 12px system-ui;text-decoration:none;}
+      #argon-studio-launch:hover{background:#19394a}
+    </style>
+  </body>
+</html>
