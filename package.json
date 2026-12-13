@@ -1,0 +1,47 @@
+{
+  "name": "argon-video-generator",
+  "version": "0.0.0",
+  "description": "Argon Video Generator: open-source AI video creation with hosted generation and optional local open-weight ComfyUI workflows.",
+  "bin": {
+    "argon": "bin/cli.js",
+    "argon-video": "bin/cli.js",
+    "free-short-video": "bin/cli.js",
+    "fsv": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/cli.js"
+  },
+  "keywords": [
+    "free-ai-video-generator",
+    "free-short-video",
+    "free-ai-video",
+    "ai-video-generator",
+    "text-to-video",
+    "image-to-video",
+    "argon-video",
+    "agnes-video-2-5-flash",
+    "short-video",
+    "multi-scene-video",
+    "digital-anchor",
+    "tts",
+    "subtitles",
+    "image-generation",
+    "open-source",
+    "self-hosted",
+    "no-watermark",
+    "free"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lcy362/agnes-video-generator.git"
+  },
+  "homepage": "https://github.com/lcy362/agnes-video-generator#readme",
+  "bugs": {
+    "url": "https://github.com/lcy362/agnes-video-generator/issues"
+  }
+}
